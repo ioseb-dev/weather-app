@@ -16,4 +16,4 @@ HTML, CSS and JavaScript. The data comes from the Open-Meteo API, which is free 
 Using `fetch` with `async/await`, working with JSON, handling errors with `try/catch`, and updating the page from JavaScript.
 
 ## Run it
-Download the files and open `index.html` in a browser.
+Live Demo:https://weather-app-jay1.netlify.app/
