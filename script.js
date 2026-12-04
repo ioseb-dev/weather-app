@@ -6,8 +6,6 @@ const city = document.querySelector(".city");
 const humidity = document.querySelector(".humidity-percentage");
 const windSpeed = document.querySelector(".wind-speed");
 const errorMessage = document.querySelector(".error-message");
-
-// Open-Meteo is free and does not need an API key
 const geoUrl = "https://geocoding-api.open-meteo.com/v1/search?count=1&name=";
 const weatherUrl = "https://api.open-meteo.com/v1/forecast?current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code";
 
@@ -26,7 +24,6 @@ function showError(message) {
     errorMessage.style.color = "#ffd6d6";
 }
 
-// Open-Meteo gives a weather code (WMO) instead of a word like "Clouds"
 function setWeatherLook(code) {
     if (code === 0 || code === 1) {
         weatherIcon.src = "images/clear.png";
@@ -64,7 +61,6 @@ async function checkWeather(cityName) {
     errorMessage.textContent = "";
 
     try {
-        // Step 1: turn the city name into coordinates
         const geoResponse = await fetch(geoUrl + encodeURIComponent(cityName));
         if (!geoResponse.ok) {
             showError("Something went wrong. Please try again.");
@@ -91,7 +87,7 @@ async function checkWeather(cityName) {
         windSpeed.textContent = `${data.current.wind_speed_10m} km/h`;
         setWeatherLook(data.current.weather_code);
     } catch (error) {
-        // happens when there is no internet connection
+        //happens when there is no internet connection
         showError("Can't connect. Check your internet and try again.");
     }
 }
